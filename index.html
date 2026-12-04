@@ -533,12 +533,13 @@ function sceneObjects(Lt){
   add(170 + 190, () => { boxL(170, 146, 440, 40, 38, 0, '#8B5E3C', '#3a2a20', L, edge); boxL(170, 186, 40, 74, 38, 0, '#8B5E3C', '#3a2a20', L, edge);
     box(170, 146, 440, 40, 3, 38, tone('#c8a27c', '#4a382c', L), tone('#a07a56', '#3a2c22', L), tone('#8b6a4a', '#33261d', L), edge);
     boxL(520, 150, 48, 30, 30, 41, '#9aa3ad', '#3c4046', L, edge); boxL(300, 154, 26, 20, 14, 41, '#2b2b2b', '#1c1c1c', L, edge);
-    const sc = P(313, 154, 50); ctx.fillStyle = 'rgba(120,220,255,0.8)'; ctx.fillRect(sc[0] - 6, sc[1] - 2, 12, 5);
+    { const c = [P(304, 157, 55.5), P(322, 157, 55.5), P(322, 166, 55.5), P(304, 166, 55.5)]; ctx.fillStyle = 'rgba(120,220,255,0.8)'; ctx.beginPath(); ctx.moveTo(c[0][0], c[0][1]); c.slice(1).forEach(q => ctx.lineTo(q[0], q[1])); ctx.closePath(); ctx.fill(); }
     disc(400, 165, 6, 41, tone('#f3efe6', '#6b665e', L)); disc(430, 165, 6, 41, tone('#f3efe6', '#6b665e', L)); });
   // office partitions, desk, server rack
   add(640 + 150, () => { box(632, 60, 8, 140, PART, 0, tone('#d9c7ad', '#3a2e27', L), tone('#bfa98b', '#30261f', L), tone('#a8916f', '#2a211b', L), edge); });
   add(780 + 190, () => { boxL(760, 170, 54, 34, 30, 0, '#6B4226', '#2c2019', L, edge); boxL(772, 174, 30, 6, 22, 30, '#1f1f1f', '#151515', L, edge);
-    const m = P(787, 180, 42); ctx.fillStyle = L > .5 ? 'rgba(140,210,255,0.85)' : 'rgba(90,170,230,0.7)'; ctx.fillRect(m[0] - 10, m[1] - 4, 20, 9); });
+    { const c = [P(775, 180.5, 34), P(799, 180.5, 34), P(799, 180.5, 49), P(775, 180.5, 49)]; ctx.fillStyle = L > .5 ? 'rgba(140,210,255,0.85)' : 'rgba(90,170,230,0.7)';
+      ctx.beginPath(); ctx.moveTo(c[0][0], c[0][1]); c.slice(1).forEach(q => ctx.lineTo(q[0], q[1])); ctx.closePath(); ctx.fill(); } });
   add(RACK.x + RACK.y, () => { box(700, 72, 46, 40, 88, 0, '#2a2a2e', '#1d1d21', '#151518', 'rgba(0,0,0,.5)');
     const tt = performance.now() / 300;
     for (let i = 0; i < 7; i++) { const a = P(706, 112, 10 + i*11), b = P(740, 112, 10 + i*11); ctx.strokeStyle = '#33333a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
